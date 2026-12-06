@@ -12,6 +12,7 @@ const SECTION_HINTS = {
   home: { label: 'Take a Quick Tour', query: '/tour' },
   about: { label: 'Education & RUPP', query: 'Tell me about Phearun\'s education' },
   skills: { label: 'Favorite Stack?', query: 'What is Phearun\'s tech stack?' },
+  certificates: { label: 'AWS & Certificates', query: 'What certificates does Phearun have?' },
   projects: { label: 'Follow on GitHub', query: 'What about projects?' },
   contact: { label: 'Copy Email Address', query: '/email' },
 }
@@ -19,26 +20,30 @@ const SECTION_HINTS = {
 const TOUR_STOPS = [
   {
     id: 'about',
-    text: '1/4 — About Me: Phearun is an IT Engineering student at RUPP with strong foundations in C, C++, web development, and AI.',
+    text: '1/5 — About Me: Phearun is an IT Engineering student at RUPP with strong foundations in C, C++, web development, and AI.',
   },
   {
     id: 'skills',
-    text: '2/4 — Technical Skills: C, C++, JavaScript (ES6+), Python, Java, React, Vite, Bootstrap 5, REST APIs, and Git/GitHub.',
+    text: '2/5 — Technical Skills: C, C++, JavaScript (ES6+), Python, Java, React, Vite, Bootstrap 5, AWS Cloud & AI, REST APIs, and Git/GitHub.',
+  },
+  {
+    id: 'certificates',
+    text: '3/5 — Certificates: 7 verified credentials including 4 AWS Academy badges (Cloud Security, GenAI, ML, NLP), 2 ETEC certs, and RUPP Foundation Year.',
   },
   {
     id: 'projects',
-    text: '3/4 — Projects: New software & web projects are currently in progress — check github.com/phearunpo101 for upcoming releases.',
+    text: '4/5 — Projects: New software & web projects are currently in progress — check github.com/phearunpo101 for upcoming releases.',
   },
   {
     id: 'contact',
-    text: '4/4 — Contact: Ready to connect? Email phearunpo101@gmail.com, message @opnuraehplaereht on Telegram, or send a note here!',
+    text: '5/5 — Contact: Ready to connect? Email phearunpo101@gmail.com, message @opnuraehplaereht on Telegram, or send a note here!',
   },
 ]
 
 const QUICK_CHIPS = [
   { label: 'Who is Phearun?', query: 'Who is Phearun?' },
   { label: 'Tech stack?', query: 'What is Phearun\'s tech stack?' },
-  { label: 'Internship?', query: 'Is Phearun open to internships?' },
+  { label: 'Certificates?', query: 'What certificates does Phearun have?' },
   { label: 'Open CV', query: '/cv' },
   { label: 'Quick Tour', query: '/tour' },
   { label: '/help', query: '/help' },
@@ -48,7 +53,7 @@ const INITIAL_MESSAGES = [
   {
     id: 'welcome',
     sender: 'bot',
-    text: 'Hi! I\'m Phearun\'s macOS Assistant. Ask me anything, tap a chip, or type /help for commands.',
+    text: 'Hi! I\'m Phearun\'s Assistant. Ask me anything, tap a chip, or type /help for commands.',
   },
 ]
 
@@ -58,6 +63,8 @@ function MyRobot({
   theme = 'light',
   onToggleTheme,
   onOpenSpotlight,
+  onOpenCv,
+  onNavigateSection,
 }) {
   const [isOpen, setIsOpen] = useState(false)
   const [isHidden, setIsHidden] = useState(false)
@@ -265,6 +272,7 @@ function MyRobot({
 
   const startTour = useCallback(() => {
     stopTour()
+    onNavigateSection?.()
     setIsTouring(true)
     setIsOpen(true)
 
@@ -283,7 +291,7 @@ function MyRobot({
       }, index * 2600)
       tourTimersRef.current.push(timer)
     })
-  }, [stopTour, triggerWave])
+  }, [onNavigateSection, stopTour, triggerWave])
 
   const buildReply = useCallback(
     (rawText) => {
@@ -303,10 +311,10 @@ function MyRobot({
         }
       }
       if (lower === '/cv' || lower === '/resume') {
-        window.open('./my_cv.html', '_blank', 'noopener,noreferrer')
+        onOpenCv?.()
         return {
-          text: 'Opened Phearun\'s macOS Resume (CV) in a new tab.',
-          action: { label: 'Open Resume (CV)', href: './my_cv.html', external: true },
+          text: 'Opened Phearun\'s Resume (CV) in Preview!',
+          action: { label: 'Open Resume (CV)', isCv: true },
         }
       }
       if (lower === '/email') {
@@ -323,6 +331,7 @@ function MyRobot({
         return { text: 'Opened Spotlight Search!' }
       }
       if (lower === '/top') {
+        onNavigateSection?.()
         window.scrollTo({ top: 0, behavior: 'smooth' })
         return { text: 'Scrolled back to the top!' }
       }
@@ -355,7 +364,7 @@ function MyRobot({
       if (/(intern|hire|job|work|available|opportunity|recruit)/.test(lower)) {
         return {
           text: 'Yes! Phearun is actively open to Software Engineering and Web Development internships. You can view his CV or reach out directly via email or Telegram.',
-          action: { label: 'Open Resume (CV)', href: './my_cv.html', external: true },
+          action: { label: 'Open Resume (CV)', isCv: true },
           copyEmail: true,
         }
       }
@@ -368,8 +377,14 @@ function MyRobot({
       }
       if (/(cv|resume|pdf)/.test(lower)) {
         return {
-          text: 'You can open Phearun\'s macOS-styled resume and save it as a PDF directly from your browser.',
-          action: { label: 'Open Resume (CV)', href: './my_cv.html', external: true },
+          text: 'You can open Phearun\'s resume right here in Preview.',
+          action: { label: 'Open Resume (CV)', isCv: true },
+        }
+      }
+      if (/(cert|aws|badge|credly|etec|cloud|security|nlp|ml|genai|ai)/.test(lower)) {
+        return {
+          text: 'Phearun holds 7 certificates, including 4 AWS Academy badges (Cloud Security Foundations, Generative AI Foundations, Machine Learning Foundations, and ML for NLP) with Credly verification, plus ETEC Center and RUPP credentials.',
+          action: { label: 'View Certificates', href: '#certificates' },
         }
       }
       if (/(project|github|repo|portfolio|code)/.test(lower)) {
@@ -402,10 +417,10 @@ function MyRobot({
       }
 
       return {
-        text: 'I can tell you about Phearun\'s background, tech stack, internships, CV, or contact info — or try /help to see all commands!',
+        text: 'I can tell you about Phearun\'s background, tech stack, certificates, internships, CV, or contact info — or try /help to see all commands!',
       }
     },
-    [handleCopyEmail, onOpenSpotlight, onToggleTheme, startTour, theme]
+    [handleCopyEmail, onNavigateSection, onOpenCv, onOpenSpotlight, onToggleTheme, startTour, theme]
   )
 
   const sendMessage = useCallback(
@@ -456,7 +471,7 @@ function MyRobot({
           resetSleepTimer()
           triggerWave()
         }}
-        title="Show macOS Robot Assistant"
+        title="Show Assistant"
       >
         <i className="bi bi-stars"></i> Assistant
       </button>
@@ -485,7 +500,7 @@ function MyRobot({
         <div
           className={`mac-chat-popover ${isOnLeftSide ? 'align-left' : 'align-right'}`}
           role="dialog"
-          aria-label="macOS Robot Assistant Chat"
+          aria-label="Assistant Chat"
         >
           <div className="mac-chat-header">
             <div className="mac-chat-header-left">
@@ -582,20 +597,35 @@ function MyRobot({
                   <div>{msg.text}</div>
                   {(msg.action || msg.copyEmail) && (
                     <div className="mac-chat-inline-actions">
-                      {msg.action && (
-                        <a
-                          href={msg.action.href}
-                          className="mac-chat-action-pill"
-                          onClick={() => {
-                            if (!msg.action.external) setIsOpen(false)
-                          }}
-                          {...(msg.action.external
-                            ? { target: '_blank', rel: 'noopener noreferrer' }
-                            : {})}
-                        >
-                          {msg.action.label} <i className="bi bi-arrow-up-right"></i>
-                        </a>
-                      )}
+                      {msg.action &&
+                        (msg.action.isCv ? (
+                          <button
+                            type="button"
+                            className="mac-chat-action-pill"
+                            onClick={() => {
+                              setIsOpen(false)
+                              onOpenCv?.()
+                            }}
+                          >
+                            {msg.action.label} <i className="bi bi-arrow-up-right"></i>
+                          </button>
+                        ) : (
+                          <a
+                            href={msg.action.href}
+                            className="mac-chat-action-pill"
+                            onClick={() => {
+                              if (!msg.action.external) {
+                                setIsOpen(false)
+                                onNavigateSection?.()
+                              }
+                            }}
+                            {...(msg.action.external
+                              ? { target: '_blank', rel: 'noopener noreferrer' }
+                              : {})}
+                          >
+                            {msg.action.label} <i className="bi bi-arrow-up-right"></i>
+                          </a>
+                        ))}
                       {msg.copyEmail && (
                         <button
                           type="button"
@@ -669,7 +699,7 @@ function MyRobot({
         role="button"
         tabIndex={0}
         aria-expanded={isOpen}
-        aria-label="macOS Robot Assistant — Click to chat or drag to move"
+        aria-label="Assistant — Click to chat or drag to move"
         onKeyDown={(e) => {
           if (e.key === 'Enter' || e.key === ' ') {
             e.preventDefault()

@@ -1,9 +1,9 @@
 import MacWindow from './MacWindow.jsx'
 
 const QUICK_FACTS = [
-  { label: 'University', value: 'RUPP - Faculty of Engineering', icon: 'bi-mortarboard' },
-  { label: 'Degree', value: 'B.Eng. in IT Engineering', icon: 'bi-award' },
-  { label: 'Status', value: 'Open to Internships', icon: 'bi-briefcase' },
+  { label: 'University', value: 'RUPP - Faculty of Engineering', icon: 'bi-bank' },
+  { label: 'Degree', value: 'B.Eng. in IT Engineering', icon: 'bi-mortarboard' },
+  { label: 'Status', value: 'Open to Internships', icon: 'bi-check-circle' },
   { label: 'Location', value: 'Phnom Penh, Cambodia', icon: 'bi-geo-alt' },
   { label: 'Languages', value: 'Khmer & English', icon: 'bi-translate' },
   { label: 'Focus', value: 'Software Engineering', icon: 'bi-cpu' },
@@ -21,21 +21,15 @@ function About() {
                   <i className="bi bi-person-badge"></i> Overview
                 </div>
                 <p className="about-paragraph">
-                  I am a student pursuing a Bachelor of Engineering in Information Technology
-                  Engineering at the Royal University of Phnom Penh (RUPP). My programming journey
-                  started with C and C++, where I built strong foundations in object-oriented
-                  programming, data structures, and memory management.
-                </p>
-                <p className="about-paragraph">
-                  As I progressed, I discovered my passion for modern web development, software
-                  engineering, and AI. I enjoy turning ideas into clean, responsive, and thoughtful
-                  applications using JavaScript, React, and Python while solving practical problems
-                  with code.
+                  I&apos;m an IT Engineering student at RUPP focused on software engineering, web
+                  development, and cloud/AI fundamentals. I started with C and C++ for algorithms
+                  and systems thinking, and now enjoy building fast, thoughtful web apps with
+                  JavaScript, React, and Python.
                 </p>
                 <p className="about-paragraph mb-0">
-                  I&apos;m actively seeking an internship opportunity in software development or
-                  web engineering where I can learn from experienced engineers and contribute to
-                  real projects.
+                  Backed by four AWS Academy certifications in AI, Machine Learning, and Cloud
+                  Security, I&apos;m open to internship opportunities where I can learn fast and
+                  ship meaningful software.
                 </p>
               </div>
             </div>

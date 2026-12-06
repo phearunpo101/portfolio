@@ -4,6 +4,7 @@ const NAV_LINKS = [
   { id: 'home', href: '#home', label: 'Home' },
   { id: 'about', href: '#about', label: 'About' },
   { id: 'skills', href: '#skills', label: 'Skills' },
+  { id: 'certificates', href: '#certificates', label: 'Certificates' },
   { id: 'projects', href: '#projects', label: 'Projects' },
   { id: 'contact', href: '#contact', label: 'Contact' },
 ]
@@ -16,7 +17,7 @@ function formatMacClock() {
   })
 }
 
-function Navbar({ theme, onToggleTheme, activeSection, onOpenSpotlight }) {
+function Navbar({ theme, onToggleTheme, activeSection, onOpenSpotlight, onNavigateSection }) {
   const [isOpen, setIsOpen] = useState(false)
   const [clock, setClock] = useState(formatMacClock)
   const navRef = useRef(null)
@@ -41,7 +42,7 @@ function Navbar({ theme, onToggleTheme, activeSection, onOpenSpotlight }) {
     <header ref={navRef} className="mac-menubar fixed-top">
       <div className="mac-menubar-inner">
         <div className="mac-menubar-left">
-          <a className="mac-brand" href="#home">
+          <a className="mac-brand" href="#home" onClick={onNavigateSection}>
             <i className="bi bi-command mac-brand-icon"></i>
             <span>Phearun Po</span>
           </a>
@@ -52,6 +53,7 @@ function Navbar({ theme, onToggleTheme, activeSection, onOpenSpotlight }) {
                 className={`mac-menu-item ${activeSection === link.id ? 'active' : ''}`}
                 href={link.href}
                 key={link.href}
+                onClick={onNavigateSection}
               >
                 {link.label}
               </a>
@@ -101,7 +103,10 @@ function Navbar({ theme, onToggleTheme, activeSection, onOpenSpotlight }) {
               className={`mac-mobile-link ${activeSection === link.id ? 'active' : ''}`}
               href={link.href}
               key={link.href}
-              onClick={() => setIsOpen(false)}
+              onClick={() => {
+                setIsOpen(false)
+                onNavigateSection?.()
+              }}
             >
               {link.label}
             </a>

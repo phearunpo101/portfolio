@@ -4,13 +4,15 @@ import Navbar from './components/Navbar.jsx'
 import Hero from './components/Hero.jsx'
 import About from './components/About.jsx'
 import Skills from './components/Skills.jsx'
+import Certificates from './components/Certificates.jsx'
 import Projects from './components/Projects.jsx'
 import Contact from './components/Contact.jsx'
+import Resume from './components/Resume.jsx'
 import Footer from './components/Footer.jsx'
 import MyRobot from './components/MyRobot.jsx'
 import Spotlight from './components/Spotlight.jsx'
 
-const SECTION_IDS = ['home', 'about', 'skills', 'projects', 'contact']
+const SECTION_IDS = ['home', 'about', 'skills', 'certificates', 'projects', 'contact']
 
 function getInitialTheme() {
   const saved = localStorage.getItem('portfolio-theme')
@@ -22,6 +24,7 @@ function App() {
   const [theme, setTheme] = useState(getInitialTheme)
   const [activeSection, setActiveSection] = useState('home')
   const [spotlightOpen, setSpotlightOpen] = useState(false)
+  const [showCv, setShowCv] = useState(false)
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme)
@@ -34,6 +37,18 @@ function App() {
 
   const toggleTheme = useCallback(() => {
     setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))
+  }, [])
+
+  const openCv = useCallback(() => {
+    setShowCv(true)
+  }, [])
+
+  const toggleCv = useCallback(() => {
+    setShowCv((prev) => !prev)
+  }, [])
+
+  const hideCv = useCallback(() => {
+    setShowCv(false)
   }, [])
 
   useEffect(() => {
@@ -75,24 +90,35 @@ function App() {
         onToggleTheme={toggleTheme}
         activeSection={activeSection}
         onOpenSpotlight={() => setSpotlightOpen(true)}
+        onNavigateSection={hideCv}
       />
-      <Hero />
+      <Hero onOpenCv={openCv} onNavigateSection={hideCv} />
       <About />
       <Skills />
+      <Certificates />
       <Projects />
       <Contact />
-      <Footer activeSection={activeSection} />
+      {showCv && <Resume onClose={hideCv} />}
+      <Footer
+        showCv={showCv}
+        onOpenCv={toggleCv}
+        onNavigateSection={hideCv}
+      />
       <MyRobot
         activeSection={activeSection}
         theme={theme}
         onToggleTheme={toggleTheme}
         onOpenSpotlight={() => setSpotlightOpen(true)}
+        onOpenCv={openCv}
+        onNavigateSection={hideCv}
       />
       {spotlightOpen && (
         <Spotlight
           onClose={() => setSpotlightOpen(false)}
           theme={theme}
           onToggleTheme={toggleTheme}
+          onOpenCv={openCv}
+          onNavigateSection={hideCv}
         />
       )}
     </>

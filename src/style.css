@@ -175,6 +175,26 @@ a {
   transition: background 0.4s ease;
 }
 
+/* Precision engineering blueprint grid overlay */
+.animated-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(15, 23, 42, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.045) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: radial-gradient(circle at 50% 45%, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.25) 100%);
+  -webkit-mask-image: radial-gradient(circle at 50% 45%, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.25) 100%);
+}
+
+[data-theme="dark"] .animated-bg::after {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.07) 1px, transparent 1px);
+}
+
 .bg-orb {
   position: absolute;
   border-radius: 50%;
@@ -478,10 +498,75 @@ section {
 }
 
 .mac-inset-panel {
+  position: relative;
   background: var(--inset-bg);
   border: 1px solid var(--card-border);
   border-radius: var(--radius-md);
   padding: 1.55rem;
+}
+
+.mac-inset-panel::before,
+.mac-inset-panel::after {
+  content: "+";
+  position: absolute;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 1;
+  color: var(--accent-primary);
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.mac-inset-panel::before {
+  top: 7px;
+  left: 9px;
+}
+
+.mac-inset-panel::after {
+  bottom: 7px;
+  right: 9px;
+}
+
+/* Engineering Spec Telemetry Strip */
+.eng-spec-strip {
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px dashed var(--card-border);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.eng-spec-item {
+  background: var(--inset-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  padding: 0.65rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  text-align: left;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.eng-spec-item:hover {
+  border-color: var(--card-border-hover);
+  transform: translateY(-2px);
+}
+
+.eng-spec-key {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--accent-primary);
+}
+
+.eng-spec-val {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-main);
+  line-height: 1.35;
 }
 
 .bento-eyebrow {
@@ -857,7 +942,134 @@ section {
 }
 
 .tech-chip i {
+  font-size: 1.08rem;
+  line-height: 1;
+}
+
+.tech-chip i:not(.colored):not(.devicon-github-original) {
   color: var(--accent-primary);
+}
+
+.tech-chip i.devicon-github-original {
+  color: var(--text-main);
+}
+
+/* ============================================================
+  Certificates Section (macOS Quick Look)
+  ============================================================ */
+.cert-card {
+  background: var(--inset-bg);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-md);
+  padding: 1.35rem;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.cert-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--card-border-hover);
+  background: var(--surface-hover);
+}
+
+.cert-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.9rem;
+}
+
+.cert-icon-badge {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--accent-soft-bg);
+  color: var(--accent-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+}
+
+.cert-date-pill {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--accent-primary);
+  background: var(--accent-soft-bg);
+  border: 1px solid var(--accent-soft-border);
+  padding: 0.16rem 0.6rem;
+  border-radius: var(--radius-pill);
+}
+
+.cert-title {
+  font-size: 1.06rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+
+.cert-issuer {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  margin-bottom: 0.75rem;
+}
+
+.cert-category-tag {
+  align-self: flex-start;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text-subtle);
+  background: var(--surface-subtle);
+  border: 1px solid var(--card-border);
+  padding: 0.18rem 0.6rem;
+  border-radius: 7px;
+  margin-bottom: 1rem;
+}
+
+.cert-actions {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.cert-action-btn {
+  padding: 0.44rem 0.9rem;
+  font-size: 0.82rem;
+}
+
+.mac-cert-preview-dialog {
+  width: 100%;
+  max-width: 780px;
+  animation: resumeModalPop 0.22s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.cert-preview-frame {
+  background: var(--surface-subtle);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-md);
+  padding: 0.65rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  max-height: 70vh;
+  overflow: auto;
+}
+
+.cert-preview-img {
+  max-width: 100%;
+  max-height: 66vh;
+  border-radius: 8px;
+  object-fit: contain;
+}
+
+.cert-preview-pdf {
+  width: 100%;
+  height: 64vh;
+  border: none;
+  border-radius: 8px;
+  background: #ffffff;
 }
 
 /* ============================================================
@@ -1002,6 +1214,228 @@ section {
 }
 
 /* ============================================================
+  macOS Preview Modal (Resume / CV)
+  ============================================================ */
+.mac-cv-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.42);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 56px 1rem 1.25rem;
+  z-index: 1500;
+  animation: spotlightFade 0.18s ease forwards;
+}
+
+.mac-cv-modal-dialog {
+  width: 100%;
+  max-width: 880px;
+  max-height: calc(100vh - 76px);
+  display: flex;
+  flex-direction: column;
+  animation: resumeModalPop 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.mac-cv-modal-window {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 76px);
+}
+
+.mac-cv-modal-body {
+  overflow-y: auto;
+  max-height: calc(100vh - 122px);
+}
+
+@keyframes resumeModalPop {
+  from { opacity: 0; transform: scale(0.96) translateY(12px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.cv-inline-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.2rem;
+}
+
+.cv-toolbar-btn {
+  padding: 0.45rem 0.95rem;
+  font-size: 0.82rem;
+}
+
+.cv-inline-sheet {
+  padding: 1.85rem;
+}
+
+.cv-inline-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+  padding-bottom: 1.35rem;
+  border-bottom: 1px solid var(--card-border);
+  margin-bottom: 1.45rem;
+}
+
+.cv-inline-name {
+  font-size: clamp(1.6rem, 3vw, 2.15rem);
+  font-weight: 800;
+  margin-bottom: 0.25rem;
+}
+
+.cv-inline-headline {
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--accent-primary);
+  margin-bottom: 0.85rem;
+}
+
+.cv-inline-contacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.1rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.cv-inline-contacts span,
+.cv-inline-contacts a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.cv-inline-contacts i {
+  color: var(--accent-primary);
+}
+
+.cv-inline-contacts a:hover {
+  color: var(--accent-primary);
+}
+
+.cv-inline-avatar {
+  width: 88px;
+  height: 88px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.cv-inline-block {
+  margin-bottom: 1.5rem;
+}
+
+.cv-inline-heading {
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--card-border);
+  margin-bottom: 0.9rem;
+}
+
+.cv-inline-heading i {
+  color: var(--accent-primary);
+}
+
+.cv-inline-text {
+  font-size: 0.92rem;
+  line-height: 1.68;
+  color: var(--text-muted);
+}
+
+.cv-inline-skill-card {
+  background: var(--surface-subtle);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  padding: 0.9rem 1rem;
+  height: 100%;
+}
+
+.cv-inline-skill-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--accent-primary);
+  margin-bottom: 0.6rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.cv-inline-empty-projects {
+  background: var(--surface-subtle);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  padding: 0.85rem 1rem;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.cv-inline-empty-projects a {
+  color: var(--accent-primary);
+  font-weight: 600;
+}
+
+.cv-inline-edu-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.75rem;
+}
+
+.cv-inline-edu-role {
+  font-weight: 700;
+  font-size: 0.96rem;
+  color: var(--text-main);
+}
+
+.cv-inline-edu-date {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--accent-primary);
+  background: var(--accent-soft-bg);
+  border: 1px solid var(--accent-soft-border);
+  padding: 0.14rem 0.6rem;
+  border-radius: var(--radius-pill);
+}
+
+.cv-inline-edu-org {
+  font-size: 0.88rem;
+  color: var(--text-subtle);
+  margin-top: 0.15rem;
+}
+
+.cv-inline-lang-pill {
+  background: var(--surface-subtle);
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  padding: 0.45rem 0.85rem;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+}
+
+.cv-inline-lang-pill strong {
+  color: var(--text-main);
+}
+
+/* ============================================================
   Footer & Floating macOS Dock
   ============================================================ */
 .footer {
@@ -1072,27 +1506,45 @@ section {
   position: relative;
   width: 44px;
   height: 44px;
+  padding: 0;
   border-radius: 12px;
   background: var(--dock-item-bg);
-  border: 1px solid var(--card-border);
-  color: var(--text-main);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #ffffff;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   font-size: 1.15rem;
-  box-shadow: var(--shadow-sm);
-  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.18s ease, background 0.18s ease;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 6px 14px rgba(0, 0, 0, 0.16);
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.18s ease, box-shadow 0.18s ease;
 }
 
 .mac-dock-item:hover {
   transform: translateY(-8px) scale(1.16);
-  color: var(--accent-primary);
-  background: var(--surface-hover);
+  color: #ffffff;
+  filter: brightness(1.06);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 12px 22px rgba(0, 0, 0, 0.22);
 }
 
-.mac-dock-item.active {
-  color: var(--accent-primary);
-  background: var(--surface-hover);
+.mac-dock-item.dock-cv {
+  background: linear-gradient(145deg, #ff7b54 0%, #ff3b30 100%);
+}
+
+.mac-dock-item.dock-github {
+  background: linear-gradient(145deg, #3c3f4a 0%, #16181d 100%);
+}
+
+.mac-dock-item.dock-linkedin {
+  background: linear-gradient(145deg, #2d9cdb 0%, #0a66c2 100%);
+}
+
+.mac-dock-item.dock-telegram {
+  background: linear-gradient(145deg, #38bdf8 0%, #229ed9 100%);
+}
+
+.mac-dock-item.dock-mail {
+  background: linear-gradient(145deg, #5ac8fa 0%, #007aff 100%);
 }
 
 .mac-dock-active-dot {
@@ -1941,6 +2393,9 @@ section {
 }
 
 @media (max-width: 991px) {
+  .eng-spec-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
   .mac-window-expanded {
     transform: none;
   }
@@ -1977,6 +2432,10 @@ section {
   .quick-facts {
     grid-template-columns: 1fr;
   }
+  .eng-spec-strip {
+    grid-template-columns: 1fr;
+    margin-top: 1.4rem;
+  }
   .mac-dock {
     gap: 0.32rem;
     padding: 0.38rem 0.52rem 0.68rem;
@@ -2006,6 +2465,18 @@ section {
   }
   .mac-chat-popover {
     width: min(310px, calc(100vw - 24px));
+  }
+  .cv-inline-sheet {
+    padding: 1.15rem;
+  }
+  .cv-inline-header {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    gap: 0.9rem;
+  }
+  .cv-inline-avatar {
+    width: 68px;
+    height: 68px;
   }
   .footer {
     padding: 1.2rem 0 5.5rem;

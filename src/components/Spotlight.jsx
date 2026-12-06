@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 
-function Spotlight({ onClose, theme, onToggleTheme }) {
+function Spotlight({ onClose, theme, onToggleTheme, onOpenCv, onNavigateSection }) {
   const [query, setQuery] = useState('')
   const [selectedIndex, setSelectedIndex] = useState(0)
   const inputRef = useRef(null)
@@ -13,6 +13,7 @@ function Spotlight({ onClose, theme, onToggleTheme }) {
         subtitle: 'portfolio.app',
         icon: 'bi-house-fill',
         action: () => {
+          onNavigateSection?.()
           window.location.hash = '#home'
         },
       },
@@ -22,6 +23,7 @@ function Spotlight({ onClose, theme, onToggleTheme }) {
         subtitle: 'System Information',
         icon: 'bi-person-vcard-fill',
         action: () => {
+          onNavigateSection?.()
           window.location.hash = '#about'
         },
       },
@@ -31,7 +33,18 @@ function Spotlight({ onClose, theme, onToggleTheme }) {
         subtitle: 'Developer Stack',
         icon: 'bi-cpu-fill',
         action: () => {
+          onNavigateSection?.()
           window.location.hash = '#skills'
+        },
+      },
+      {
+        id: 'certificates',
+        label: 'Go to Certificates',
+        subtitle: 'Quick Look',
+        icon: 'bi-patch-check-fill',
+        action: () => {
+          onNavigateSection?.()
+          window.location.hash = '#certificates'
         },
       },
       {
@@ -40,6 +53,7 @@ function Spotlight({ onClose, theme, onToggleTheme }) {
         subtitle: 'Finder',
         icon: 'bi-folder-fill',
         action: () => {
+          onNavigateSection?.()
           window.location.hash = '#projects'
         },
       },
@@ -49,6 +63,7 @@ function Spotlight({ onClose, theme, onToggleTheme }) {
         subtitle: 'Mail',
         icon: 'bi-envelope-fill',
         action: () => {
+          onNavigateSection?.()
           window.location.hash = '#contact'
         },
       },
@@ -65,7 +80,7 @@ function Spotlight({ onClose, theme, onToggleTheme }) {
         subtitle: 'Po_Phearun_Resume.pdf — Preview',
         icon: 'bi-file-earmark-text-fill',
         action: () => {
-          window.open('./my_cv.html', '_blank', 'noopener,noreferrer')
+          onOpenCv?.()
         },
       },
       {
@@ -87,7 +102,7 @@ function Spotlight({ onClose, theme, onToggleTheme }) {
         },
       },
     ],
-    [theme, onToggleTheme]
+    [theme, onToggleTheme, onOpenCv, onNavigateSection]
   )
 
   const filtered = useMemo(() => {

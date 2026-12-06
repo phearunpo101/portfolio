@@ -1,6 +1,6 @@
 import { useState } from 'react'
 
-function MacWindow({ title, icon, className = '', bodyClassName = '', children }) {
+function MacWindow({ title, icon, className = '', bodyClassName = '', onClose, children }) {
   const [minimized, setMinimized] = useState(false)
   const [expanded, setExpanded] = useState(false)
 
@@ -13,9 +13,9 @@ function MacWindow({ title, icon, className = '', bodyClassName = '', children }
           <button
             type="button"
             className="mac-dot mac-close"
-            onClick={() => setMinimized(true)}
-            aria-label={`Collapse ${title}`}
-            title="Collapse window"
+            onClick={() => (onClose ? onClose() : setMinimized(true))}
+            aria-label={onClose ? `Close ${title}` : `Collapse ${title}`}
+            title={onClose ? 'Close window' : 'Collapse window'}
           >
             <span className="mac-dot-glyph" aria-hidden="true">&times;</span>
           </button>

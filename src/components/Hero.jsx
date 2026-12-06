@@ -4,17 +4,13 @@ import MacWindow from './MacWindow.jsx'
 const ROLES = [
   'IT Engineering Student',
   'Web Developer',
-  'Software Engineer',
-  'AI Engineer',
-  'AI Researcher',
-  'Python Developer',
-  'C Programmer',
-  'C++ Programmer',
-  'JavaScript Programmer',
-  'Java Developer',
+  'Aspiring Software Engineer',
+  'React & JavaScript Developer',
+  'Python & C++ Programmer',
+  'Cloud & AI Learner',
 ]
 
-function Hero() {
+function Hero({ onOpenCv, onNavigateSection }) {
   const [roleText, setRoleText] = useState('')
   const [roleIdx, setRoleIdx] = useState(0)
   const [deleting, setDeleting] = useState(false)
@@ -70,20 +66,15 @@ function Hero() {
               </p>
 
               <div className="hero-actions">
-                <a href="#projects" className="btn-primary-dev">
+                <a href="#projects" className="btn-primary-dev" onClick={onNavigateSection}>
                   <i className="bi bi-folder2-open"></i> View Projects
                 </a>
-                <a href="#contact" className="btn-outline-dev">
+                <a href="#contact" className="btn-outline-dev" onClick={onNavigateSection}>
                   <i className="bi bi-envelope"></i> Contact Me
                 </a>
-                <a
-                  href="./my_cv.html"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-outline-dev"
-                >
+                <button type="button" className="btn-outline-dev" onClick={onOpenCv}>
                   <i className="bi bi-file-earmark-person"></i> Resume (CV)
-                </a>
+                </button>
               </div>
             </div>
 
