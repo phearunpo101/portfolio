@@ -73,9 +73,13 @@ function Certificates() {
                 </div>
               </div>
 
-              <div className="row g-3 g-md-4">
-                {filteredCertificates.map((cert) => (
-                  <div className="col-12 col-md-6" key={cert.id || cert.title}>
+              <div className="row g-3 g-md-4" key={activeFilter}>
+                {filteredCertificates.map((cert, idx) => (
+                  <div
+                    className="col-12 col-md-6 cert-col-animate"
+                    style={{ '--stagger': `${idx * 45}ms` }}
+                    key={cert.id || cert.title}
+                  >
                     <div className="cert-card">
                       <div className="cert-card-top">
                         <span className="cert-icon-badge">

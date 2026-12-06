@@ -82,7 +82,11 @@ function MacWindow({ title, icon, className = '', bodyClassName = '', onClose, c
         </div>
       </div>
 
-      {!minimized && <div className={`mac-window-body ${bodyClassName}`}>{children}</div>}
+      <div className={`mac-window-collapse ${minimized ? 'is-collapsed' : ''}`} aria-hidden={minimized}>
+        <div className="mac-window-collapse-inner">
+          <div className={`mac-window-body ${bodyClassName}`}>{children}</div>
+        </div>
+      </div>
     </div>
   )
 }
