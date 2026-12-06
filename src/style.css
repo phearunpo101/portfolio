@@ -1045,57 +1045,145 @@ section {
 }
 
 /* ============================================================
-  Floating Robot
+  macOS Assistant Robot Widget
   ============================================================ */
 .floating-robot {
   position: fixed;
-  bottom: 24px;
-  right: 24px;
-  width: 108px;
-  animation: float-robot 6s ease-in-out infinite;
+  bottom: 20px;
+  right: 22px;
   z-index: 990;
   pointer-events: auto;
   cursor: pointer;
-  filter: drop-shadow(0 16px 24px rgba(0, 0, 0, 0.2));
+  outline: none;
 }
 
-.robot-speech-bubble {
+.mac-robot-dock-tile {
+  position: relative;
+  width: 82px;
+  height: 82px;
+  border-radius: 22px;
+  padding: 6px;
+  background: var(--dock-bg);
+  backdrop-filter: blur(26px) saturate(180%);
+  -webkit-backdrop-filter: blur(26px) saturate(180%);
+  border: 1px solid var(--dock-border);
+  box-shadow: var(--window-shadow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: float-robot 6s ease-in-out infinite;
+  transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.floating-robot:hover .mac-robot-dock-tile,
+.floating-robot:focus-visible .mac-robot-dock-tile {
+  transform: translateY(-6px) scale(1.06);
+  border-color: var(--card-border-hover);
+}
+
+.mac-robot-glow {
   position: absolute;
-  top: -36px;
-  right: 8px;
-  background: var(--window-bg);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  color: var(--text-main);
-  padding: 0.38rem 0.8rem;
-  border-radius: var(--radius-pill);
-  font-size: 0.78rem;
-  font-weight: 600;
-  box-shadow: var(--shadow-md);
-  border: 1px solid var(--card-border);
-  white-space: nowrap;
-  animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
-  z-index: 11;
+  inset: -2px;
+  border-radius: 24px;
+  background: linear-gradient(135deg, #007aff, #5856d6, #ff2d55, #64d2ff);
+  opacity: 0;
+  filter: blur(12px);
+  z-index: -1;
+  transition: opacity 0.28s ease;
 }
 
-@keyframes popIn {
-  from { opacity: 0; transform: scale(0.5) translateY(10px); }
+.floating-robot:hover .mac-robot-glow,
+.floating-robot:focus-visible .mac-robot-glow {
+  opacity: 0.42;
+}
+
+.mac-robot-online {
+  position: absolute;
+  bottom: 6px;
+  right: 6px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #28c840;
+  border: 2px solid var(--window-bg);
+  box-shadow: 0 0 8px rgba(40, 200, 64, 0.6);
+}
+
+.mac-robot-notification {
+  position: absolute;
+  bottom: calc(100% + 14px);
+  right: 0;
+  width: 256px;
+  background: var(--window-bg);
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  color: var(--text-main);
+  padding: 0.72rem 0.85rem;
+  border-radius: 16px;
+  border: 1px solid var(--window-border);
+  box-shadow: var(--window-shadow), 0 0 0 1px var(--window-outer-ring);
+  animation: macNotifIn 0.28s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+  z-index: 12;
+  text-align: left;
+}
+
+.mac-notif-header {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 0.32rem;
+}
+
+.mac-notif-app-icon {
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  background: var(--accent-gradient);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.68rem;
+}
+
+.mac-notif-app-name {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.mac-notif-time {
+  margin-left: auto;
+  font-size: 0.68rem;
+  color: var(--text-subtle);
+}
+
+.mac-notif-body {
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--text-muted);
+}
+
+@keyframes macNotifIn {
+  from { opacity: 0; transform: scale(0.9) translateY(10px); }
   to { opacity: 1; transform: scale(1) translateY(0); }
 }
 
 @keyframes float-robot {
   0% { transform: translateY(0px); }
-  50% { transform: translateY(-12px); }
+  50% { transform: translateY(-8px); }
   100% { transform: translateY(0px); }
 }
 
-.floating-robot img {
+.mac-robot-dock-tile img {
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: contain;
   transform-origin: bottom center;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.16));
 }
 
-.floating-robot img.waving {
+.mac-robot-dock-tile img.waving {
   animation: wave-robot 0.8s ease-in-out;
 }
 
@@ -1157,9 +1245,17 @@ section {
     border-radius: 10px;
   }
   .floating-robot {
-    width: 64px;
     bottom: 66px;
     right: 12px;
+  }
+  .mac-robot-dock-tile {
+    width: 60px;
+    height: 60px;
+    border-radius: 16px;
+    padding: 4px;
+  }
+  .mac-robot-notification {
+    width: 220px;
   }
   .footer-inner {
     justify-content: center;
