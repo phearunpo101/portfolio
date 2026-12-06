@@ -1,12 +1,34 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 function MacWindow({ title, icon, className = '', bodyClassName = '', onClose, children }) {
   const [minimized, setMinimized] = useState(false)
   const [expanded, setExpanded] = useState(false)
+  const [revealed, setRevealed] = useState(Boolean(onClose))
+  const windowRef = useRef(null)
+
+  useEffect(() => {
+    if (onClose || revealed) return
+    const el = windowRef.current
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      return
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setRevealed(true)
+          observer.disconnect()
+        }
+      },
+      { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
+    )
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [onClose, revealed])
 
   return (
     <div
-      className={`mac-window ${className} ${minimized ? 'mac-window-minimized' : ''} ${expanded ? 'mac-window-expanded' : ''}`}
+      ref={windowRef}
+      className={`mac-window ${onClose ? '' : 'mac-reveal'} ${revealed ? 'mac-reveal-visible' : ''} ${className} ${minimized ? 'mac-window-minimized' : ''} ${expanded ? 'mac-window-expanded' : ''}`}
     >
       <div className="mac-titlebar" onDoubleClick={() => setMinimized((prev) => !prev)}>
         <div className="mac-traffic-lights">

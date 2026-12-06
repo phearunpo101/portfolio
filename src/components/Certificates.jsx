@@ -1,9 +1,22 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import MacWindow from './MacWindow.jsx'
 import { CERTIFICATES } from '../data/certificates.js'
 
+const FILTERS = [
+  { id: 'all', label: 'All' },
+  { id: 'aws', label: 'AWS Academy' },
+  { id: 'programming', label: 'Programming' },
+  { id: 'university', label: 'University' },
+]
+
 function Certificates() {
+  const [activeFilter, setActiveFilter] = useState('all')
   const [previewCert, setPreviewCert] = useState(null)
+
+  const filteredCertificates = useMemo(() => {
+    if (activeFilter === 'all') return CERTIFICATES
+    return CERTIFICATES.filter((c) => c.group === activeFilter)
+  }, [activeFilter])
 
   useEffect(() => {
     if (!previewCert) return
@@ -36,46 +49,71 @@ function Certificates() {
               </p>
             </div>
           ) : (
-            <div className="row g-3 g-md-4">
-              {CERTIFICATES.map((cert) => (
-                <div className="col-12 col-md-6" key={cert.id || cert.title}>
-                  <div className="cert-card">
-                    <div className="cert-card-top">
-                      <span className="cert-icon-badge">
-                        <i className="bi bi-award"></i>
-                      </span>
-                      <span className="cert-date-pill">{cert.date}</span>
-                    </div>
+            <>
+              <div className="cert-toolbar">
+                <div className="mac-segmented" role="tablist" aria-label="Filter certificates">
+                  {FILTERS.map((f) => {
+                    const count =
+                      f.id === 'all'
+                        ? CERTIFICATES.length
+                        : CERTIFICATES.filter((c) => c.group === f.id).length
+                    return (
+                      <button
+                        key={f.id}
+                        type="button"
+                        role="tab"
+                        aria-selected={activeFilter === f.id}
+                        className={`mac-segmented-btn ${activeFilter === f.id ? 'active' : ''}`}
+                        onClick={() => setActiveFilter(f.id)}
+                      >
+                        {f.label} <span className="mac-segmented-count">{count}</span>
+                      </button>
+                    )
+                  })}
+                </div>
+              </div>
 
-                    <h3 className="cert-title">{cert.title}</h3>
-                    <div className="cert-issuer">{cert.issuer}</div>
-                    {cert.category && <span className="cert-category-tag">{cert.category}</span>}
+              <div className="row g-3 g-md-4">
+                {filteredCertificates.map((cert) => (
+                  <div className="col-12 col-md-6" key={cert.id || cert.title}>
+                    <div className="cert-card">
+                      <div className="cert-card-top">
+                        <span className="cert-icon-badge">
+                          <i className="bi bi-award"></i>
+                        </span>
+                        <span className="cert-date-pill">{cert.date}</span>
+                      </div>
 
-                    <div className="cert-actions">
-                      {(cert.image || cert.pdf) && (
-                        <button
-                          type="button"
-                          className="btn-outline-dev cert-action-btn"
-                          onClick={() => setPreviewCert(cert)}
-                        >
-                          <i className="bi bi-eye"></i> Quick Look
-                        </button>
-                      )}
-                      {cert.verifyUrl && (
-                        <a
-                          href={cert.verifyUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="btn-primary-dev cert-action-btn"
-                        >
-                          <i className="bi bi-patch-check"></i> Verify Badge
-                        </a>
-                      )}
+                      <h3 className="cert-title">{cert.title}</h3>
+                      <div className="cert-issuer">{cert.issuer}</div>
+                      {cert.category && <span className="cert-category-tag">{cert.category}</span>}
+
+                      <div className="cert-actions">
+                        {(cert.image || cert.pdf) && (
+                          <button
+                            type="button"
+                            className="btn-outline-dev cert-action-btn"
+                            onClick={() => setPreviewCert(cert)}
+                          >
+                            <i className="bi bi-eye"></i> Quick Look
+                          </button>
+                        )}
+                        {cert.verifyUrl && (
+                          <a
+                            href={cert.verifyUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="btn-primary-dev cert-action-btn"
+                          >
+                            <i className="bi bi-patch-check"></i> Verify Badge
+                          </a>
+                        )}
+                      </div>
                     </div>
                   </div>
-                </div>
-              ))}
-            </div>
+                ))}
+              </div>
+            </>
           )}
         </MacWindow>
       </div>
