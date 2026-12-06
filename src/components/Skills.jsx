@@ -1,3 +1,5 @@
+import MacWindow from './MacWindow.jsx'
+
 const CATEGORIES = [
   {
     title: 'Programming Languages',
@@ -37,46 +39,32 @@ function Skills() {
   return (
     <section id="skills" className="skills-section">
       <div className="container">
-        <div className="mac-window">
-          <div className="mac-titlebar">
-            <div className="mac-traffic-lights" aria-hidden="true">
-              <span className="mac-dot mac-close"></span>
-              <span className="mac-dot mac-min"></span>
-              <span className="mac-dot mac-max"></span>
-            </div>
-            <div className="mac-window-title">
-              <i className="bi bi-cpu me-1"></i> Technical Skills — Developer Stack
-            </div>
-            <div className="mac-titlebar-spacer"></div>
-          </div>
-
-          <div className="mac-window-body">
-            <div className="row g-3 g-md-4">
-              {CATEGORIES.map((cat) => (
-                <div className="col-12 col-md-6 col-lg-4" key={cat.title}>
-                  <div className="stack-category">
-                    <div className="stack-category-header">
-                      <div className="stack-category-title">
-                        <span className="stack-icon-badge">
-                          <i className={cat.icon}></i>
-                        </span>
-                        {cat.title}
+        <MacWindow title="Technical Skills — Developer Stack" icon="bi-cpu">
+          <div className="row g-3 g-md-4">
+            {CATEGORIES.map((cat) => (
+              <div className="col-12 col-md-6 col-lg-4" key={cat.title}>
+                <div className="stack-category">
+                  <div className="stack-category-header">
+                    <div className="stack-category-title">
+                      <span className="stack-icon-badge">
+                        <i className={cat.icon}></i>
+                      </span>
+                      {cat.title}
+                    </div>
+                    <span className="stack-count">{cat.skills.length}</span>
+                  </div>
+                  <div className="tech-grid">
+                    {cat.skills.map((s) => (
+                      <div className="tech-chip" key={s.name}>
+                        <i className={s.icon}></i> {s.name}
                       </div>
-                      <span className="stack-count">{cat.skills.length}</span>
-                    </div>
-                    <div className="tech-grid">
-                      {cat.skills.map((s) => (
-                        <div className="tech-chip" key={s.name}>
-                          <i className={s.icon}></i> {s.name}
-                        </div>
-                      ))}
-                    </div>
+                    ))}
                   </div>
                 </div>
-              ))}
-            </div>
+              </div>
+            ))}
           </div>
-        </div>
+        </MacWindow>
       </div>
     </section>
   )

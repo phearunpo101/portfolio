@@ -1,18 +1,12 @@
 import { useEffect, useState, useRef } from 'react'
 
 const NAV_LINKS = [
-  { href: '#home', label: 'Home' },
-  { href: '#about', label: 'About' },
-  { href: '#skills', label: 'Skills' },
-  { href: '#projects', label: 'Projects' },
-  { href: '#contact', label: 'Contact' },
+  { id: 'home', href: '#home', label: 'Home' },
+  { id: 'about', href: '#about', label: 'About' },
+  { id: 'skills', href: '#skills', label: 'Skills' },
+  { id: 'projects', href: '#projects', label: 'Projects' },
+  { id: 'contact', href: '#contact', label: 'Contact' },
 ]
-
-function getInitialTheme() {
-  const saved = localStorage.getItem('portfolio-theme')
-  if (saved === 'dark' || saved === 'light') return saved
-  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
-}
 
 function formatMacClock() {
   return new Date().toLocaleTimeString([], {
@@ -22,20 +16,10 @@ function formatMacClock() {
   })
 }
 
-function Navbar() {
+function Navbar({ theme, onToggleTheme, activeSection, onOpenSpotlight }) {
   const [isOpen, setIsOpen] = useState(false)
-  const [theme, setTheme] = useState(getInitialTheme)
   const [clock, setClock] = useState(formatMacClock)
   const navRef = useRef(null)
-
-  useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme)
-    localStorage.setItem('portfolio-theme', theme)
-    const metaTheme = document.querySelector('meta[name="theme-color"]')
-    if (metaTheme) {
-      metaTheme.setAttribute('content', theme === 'dark' ? '#14161f' : '#e8eef8')
-    }
-  }, [theme])
 
   useEffect(() => {
     const interval = setInterval(() => setClock(formatMacClock()), 30000)
@@ -53,10 +37,6 @@ function Navbar() {
     return () => document.removeEventListener('click', handleClickOutside)
   }, [isOpen])
 
-  const toggleTheme = () => {
-    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))
-  }
-
   return (
     <header ref={navRef} className="mac-menubar fixed-top">
       <div className="mac-menubar-inner">
@@ -68,7 +48,11 @@ function Navbar() {
 
           <nav className="mac-menu-links d-none d-lg-flex" aria-label="Main navigation">
             {NAV_LINKS.map((link) => (
-              <a className="mac-menu-item" href={link.href} key={link.href}>
+              <a
+                className={`mac-menu-item ${activeSection === link.id ? 'active' : ''}`}
+                href={link.href}
+                key={link.href}
+              >
                 {link.label}
               </a>
             ))}
@@ -76,15 +60,20 @@ function Navbar() {
         </div>
 
         <div className="mac-menubar-right">
-          <span className="mac-status-pill d-none d-md-inline-flex" title="Available for Internships">
-            <span className="status-dot"></span>
-            Available
-          </span>
+          <button
+            type="button"
+            className="mac-control-btn mac-spotlight-trigger"
+            onClick={onOpenSpotlight}
+            aria-label="Open Spotlight Search (Ctrl+K or Command+K)"
+            title="Spotlight Search (⌘K / Ctrl+K)"
+          >
+            <i className="bi bi-search"></i>
+          </button>
 
           <button
             type="button"
             className="mac-control-btn"
-            onClick={toggleTheme}
+            onClick={onToggleTheme}
             aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} appearance`}
             title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} appearance`}
           >
@@ -109,7 +98,7 @@ function Navbar() {
         <div className="mac-mobile-sheet d-lg-none">
           {NAV_LINKS.map((link) => (
             <a
-              className="mac-mobile-link"
+              className={`mac-mobile-link ${activeSection === link.id ? 'active' : ''}`}
               href={link.href}
               key={link.href}
               onClick={() => setIsOpen(false)}
