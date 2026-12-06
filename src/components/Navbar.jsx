@@ -14,10 +14,18 @@ function getInitialTheme() {
   return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
 }
 
+function formatMacClock() {
+  return new Date().toLocaleTimeString([], {
+    weekday: 'short',
+    hour: '2-digit',
+    minute: '2-digit',
+  })
+}
+
 function Navbar() {
   const [isOpen, setIsOpen] = useState(false)
-  const [scrolled, setScrolled] = useState(false)
   const [theme, setTheme] = useState(getInitialTheme)
+  const [clock, setClock] = useState(formatMacClock)
   const navRef = useRef(null)
 
   useEffect(() => {
@@ -25,9 +33,14 @@ function Navbar() {
     localStorage.setItem('portfolio-theme', theme)
     const metaTheme = document.querySelector('meta[name="theme-color"]')
     if (metaTheme) {
-      metaTheme.setAttribute('content', theme === 'dark' ? '#090d16' : '#f4f6fb')
+      metaTheme.setAttribute('content', theme === 'dark' ? '#14161f' : '#e8eef8')
     }
   }, [theme])
+
+  useEffect(() => {
+    const interval = setInterval(() => setClock(formatMacClock()), 30000)
+    return () => clearInterval(interval)
+  }, [])
 
   useEffect(() => {
     if (!isOpen) return
@@ -40,70 +53,73 @@ function Navbar() {
     return () => document.removeEventListener('click', handleClickOutside)
   }, [isOpen])
 
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 36)
-    window.addEventListener('scroll', onScroll)
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
-
   const toggleTheme = () => {
     setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))
   }
 
   return (
-    <nav ref={navRef} className={`navbar navbar-expand-lg fixed-top ${scrolled ? 'navbar-scrolled' : ''}`}>
-      <div className="container">
-        <div className="nav-shell">
-          <a className="navbar-brand" href="#home">
-            phearun<span className="accent">.po</span>
+    <header ref={navRef} className="mac-menubar fixed-top">
+      <div className="mac-menubar-inner">
+        <div className="mac-menubar-left">
+          <a className="mac-brand" href="#home">
+            <i className="bi bi-command mac-brand-icon"></i>
+            <span>Phearun Po</span>
           </a>
 
-          <div className="d-flex align-items-center gap-2 d-lg-none">
-            <button
-              type="button"
-              className="theme-toggle-btn"
-              onClick={toggleTheme}
-              aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
-              title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
-            >
-              <i className={`bi ${theme === 'dark' ? 'bi-sun-fill' : 'bi-moon-stars-fill'}`}></i>
-            </button>
-            <button
-              className="navbar-toggler"
-              type="button"
-              onClick={() => setIsOpen((prev) => !prev)}
-              aria-expanded={isOpen}
-              aria-label="Toggle navigation"
-            >
-              <span className="navbar-toggler-icon"></span>
-            </button>
-          </div>
+          <nav className="mac-menu-links d-none d-lg-flex" aria-label="Main navigation">
+            {NAV_LINKS.map((link) => (
+              <a className="mac-menu-item" href={link.href} key={link.href}>
+                {link.label}
+              </a>
+            ))}
+          </nav>
+        </div>
 
-          <div className={`collapse navbar-collapse ${isOpen ? 'show' : ''}`} id="navbarNav">
-            <ul className="navbar-nav ms-auto align-items-lg-center">
-              {NAV_LINKS.map((link) => (
-                <li className="nav-item" key={link.href}>
-                  <a className="nav-link" href={link.href} onClick={() => setIsOpen(false)}>
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-              <li className="nav-item d-none d-lg-block ms-2">
-                <button
-                  type="button"
-                  className="theme-toggle-btn"
-                  onClick={toggleTheme}
-                  aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
-                  title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
-                >
-                  <i className={`bi ${theme === 'dark' ? 'bi-sun-fill' : 'bi-moon-stars-fill'}`}></i>
-                </button>
-              </li>
-            </ul>
-          </div>
+        <div className="mac-menubar-right">
+          <span className="mac-status-pill d-none d-md-inline-flex" title="Available for Internships">
+            <span className="status-dot"></span>
+            Available
+          </span>
+
+          <button
+            type="button"
+            className="mac-control-btn"
+            onClick={toggleTheme}
+            aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} appearance`}
+            title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} appearance`}
+          >
+            <i className={`bi ${theme === 'dark' ? 'bi-sun-fill' : 'bi-moon-stars-fill'}`}></i>
+          </button>
+
+          <span className="mac-clock d-none d-sm-inline">{clock}</span>
+
+          <button
+            className="mac-control-btn d-lg-none"
+            type="button"
+            onClick={() => setIsOpen((prev) => !prev)}
+            aria-expanded={isOpen}
+            aria-label="Toggle navigation menu"
+          >
+            <i className={`bi ${isOpen ? 'bi-x-lg' : 'bi-list'}`}></i>
+          </button>
         </div>
       </div>
-    </nav>
+
+      {isOpen && (
+        <div className="mac-mobile-sheet d-lg-none">
+          {NAV_LINKS.map((link) => (
+            <a
+              className="mac-mobile-link"
+              href={link.href}
+              key={link.href}
+              onClick={() => setIsOpen(false)}
+            >
+              {link.label}
+            </a>
+          ))}
+        </div>
+      )}
+    </header>
   )
 }
 
