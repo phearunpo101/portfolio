@@ -82,7 +82,12 @@ function App() {
       <Projects />
       <Contact />
       <Footer activeSection={activeSection} />
-      <MyRobot />
+      <MyRobot
+        activeSection={activeSection}
+        theme={theme}
+        onToggleTheme={toggleTheme}
+        onOpenSpotlight={() => setSpotlightOpen(true)}
+      />
       {spotlightOpen && (
         <Spotlight
           onClose={() => setSpotlightOpen(false)}
